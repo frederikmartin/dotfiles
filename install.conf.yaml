@@ -19,6 +19,7 @@
     ~/.aerospace.toml: aerospace.toml
     ~/.ideavimrc: ideavimrc
     ~/.config/ghostty/config: ghostty.conf
+    ~/.config/opencode/opencode.jsonc: opencode.jsonc
 
 - shell:
   - ['git submodule update --init --recursive', 'Installing submodules']

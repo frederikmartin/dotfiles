@@ -282,7 +282,7 @@ vim.keymap.set('n', '<leader>sd', require('telescope.builtin').diagnostics, { de
 -- Highlighting, indentation, and folding are now native Neovim features,
 -- enabled per-buffer via a FileType autocommand below.
 local ts_ensure_installed = {
-  'c', 'cpp', 'go', 'lua', 'python', 'rust', 'tsx',
+  'json', 'c', 'cpp', 'go', 'lua', 'python', 'rust', 'tsx',
   'typescript', 'vimdoc', 'vim', 'prisma',
 }
 
@@ -461,6 +461,8 @@ local servers = {
   -- pyright = {},
   -- rust_analyzer = {},
   -- tsserver = {},
+
+  jsonls = {},
 
   lua_ls = {
     Lua = {
