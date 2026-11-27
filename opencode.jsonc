@@ -6,6 +6,9 @@
 		{ "action": "shell", "resource": "*", "effect": "ask" },
 		{ "action": "shell", "resource": "git status *", "effect": "allow" },
 		{ "action": "shell", "resource": "git diff *", "effect": "allow" },
+
+		// websearch
+		{ "action": "websearch", "resource": "*", "effect": "ask" },
 	],
 	"policies": [
 		// shell
@@ -27,4 +30,7 @@
 		{ "action": "tool.use", "resource": "read:*/.opencode/plan/*", "effect": "allow" },
 		{ "action": "tool.use", "resource": "edit:*/.opencode/plan/*", "effect": "allow" },
 	],
+	"websearch": {
+		"provider": "claude-agent",
+	},
 }
