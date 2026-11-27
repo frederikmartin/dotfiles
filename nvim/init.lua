@@ -355,48 +355,13 @@ for lhs, spec in pairs {
 end
 
 -- [[ Incremental selection ]]
--- The `main` branch dropped this module, so implement it natively.
-do
-  local nodes = {}
-  local function init()
-    nodes = {}
-    local node = vim.treesitter.get_node()
-    if node then
-      nodes = { node }
-      local r1, c1, r2, c2 = node:range()
-      vim.api.nvim_win_set_cursor(0, { r1 + 1, c1 })
-      vim.cmd 'normal! v'
-      vim.api.nvim_win_set_cursor(0, { r2 + 1, math.max(c2 - 1, 0) })
-    end
-  end
-  local function select_node(node)
-    local r1, c1, r2, c2 = node:range()
-    vim.api.nvim_win_set_cursor(0, { r1 + 1, c1 })
-    vim.cmd 'normal! v'
-    vim.api.nvim_win_set_cursor(0, { r2 + 1, math.max(c2 - 1, 0) })
-  end
-  local function increment()
-    if #nodes == 0 then
-      init()
-      return
-    end
-    local cur = nodes[#nodes]
-    local parent = cur:parent()
-    if parent then
-      table.insert(nodes, parent)
-      select_node(parent)
-    end
-  end
-  local function decrement()
-    if #nodes > 1 then
-      table.remove(nodes)
-      select_node(nodes[#nodes])
-    end
-  end
-  vim.keymap.set('n', '<c-space>', init, { desc = 'Init treesitter selection' })
-  vim.keymap.set('x', '<c-space>', increment, { desc = 'Increment treesitter selection' })
-  vim.keymap.set('x', '<M-space>', decrement, { desc = 'Decrement treesitter selection' })
-end
+-- Neovim 0.12 has built-in incremental selection. In visual mode, `an`
+-- selects the parent node and `in` selects a child node. See `:help v_an`.
+-- These keymaps keep the old keys. `remap` is necessary, because `an` and
+-- `in` are default keymaps.
+vim.keymap.set('n', '<c-space>', 'van', { remap = true, desc = 'Init treesitter selection' })
+vim.keymap.set('x', '<c-space>', 'an', { remap = true, desc = 'Increment treesitter selection' })
+vim.keymap.set('x', '<M-space>', 'in', { remap = true, desc = 'Decrement treesitter selection' })
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic message" })
