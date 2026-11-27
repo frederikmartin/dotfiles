@@ -33,4 +33,5 @@
 	"websearch": {
 		"provider": "claude-agent",
 	},
+	"formatter": true,
 }
