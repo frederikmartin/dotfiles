@@ -141,19 +141,6 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 alias dev="cd ~/dev"
 alias _shrug="echo -n '¯\_(ツ)_/¯' | pbcopy"
 
-# Create gitlab merge request for current branch
-function gmr() {
-    branch=$(git branch --show-current)
-    host=$(git remote get-url origin | sed "s/[^@]*@//; s/.[^.]*$//; s/:/\//")
-    open "https://$host/-/merge_requests/new?merge_request[source_branch]=$branch"
-}
-function gbc() {
-    feature_branch=$(git branch --show-current)
-    default_branch=$(git remote show origin | awk '/HEAD branch/ {print $NF}')
-    git checkout $default_branch
-    git pull
-    git branch -D $feature_branch
-}
 alias ghweb="gh repo view --web"
 
 # Add sbin to path
@@ -216,16 +203,6 @@ alias gw="./gradlew"
 alias gws="./gradlew --stop"
 alias gwcb="./gradlew clean build"
 alias gwb="./gradlew bootRun"
-
-# Load project specific zsh config
-function load_project_config() {
-    local project_config=".project_zshrc"
-    if [[ -f "$project_config" ]]; then
-        source "$project_config"
-    fi
-}
-autoload -Uz add-zsh-hook
-add-zsh-hook chpwd load_project_config
 
 # Lazy stuff
 alias lg="lazygit"
