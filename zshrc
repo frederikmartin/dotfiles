@@ -1,5 +1,3 @@
-DEFAULT_USER=`whoami`
-
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
@@ -160,21 +158,20 @@ export PATH="$PATH":"$HOME/.pub-cache/bin"
 alias vim="nvim"
 export VISUAL=nvim
 
-# fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# fzf. The fzf plugin of oh-my-zsh loads the key bindings.
 export FZF_DEFAULT_COMMAND='rg --files'
 
 # GPG signing
 export GPG_TTY=$(tty)
 
 # Golang
-. ~/.asdf/plugins/golang/set-env.zsh
+[ -f ~/.asdf/plugins/golang/set-env.zsh ] && . ~/.asdf/plugins/golang/set-env.zsh
 
 # Rust
-source "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 
 # Created by `pipx` on 2023-03-06 11:04:30
-export PATH="$PATH:/Users/fmartin/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
 
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
 export PATH="/Users/fmartin/.rd/bin:$PATH"
@@ -211,7 +208,7 @@ alias ld="lazydocker"
 eval "$(zoxide init zsh)"
 
 # pnpm
-export PNPM_HOME="/Users/fmartin/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -222,4 +219,4 @@ esac
 bindkey -r '^S'
 
 # opencode
-export PATH=/Users/fmartin/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
