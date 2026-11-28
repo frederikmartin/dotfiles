@@ -19,6 +19,7 @@
     ~/.asdfrc: asdfrc
     ~/.config/direnv/direnv.toml: direnv.toml
     ~/.config/nvim/init.lua: nvim/init.lua
+    ~/.config/nvim/lazy-lock.json: nvim/lazy-lock.json
     ~/.tmux.conf: tmux.conf
     ~/.tool-versions: tool-versions
     ~/.aerospace.toml: aerospace.toml
