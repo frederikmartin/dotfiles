@@ -29,6 +29,7 @@
 		{ "action": "tool.use", "resource": "*:*.opencode/*", "effect": "deny" },
 		{ "action": "tool.use", "resource": "read:*/.opencode/plan/*", "effect": "allow" },
 		{ "action": "tool.use", "resource": "edit:*/.opencode/plan/*", "effect": "allow" },
+		{ "action": "tool.use", "resource": "shell:*opencode.json*", "effect": "deny" },
 	],
 	"websearch": {
 		"provider": "claude-agent",
